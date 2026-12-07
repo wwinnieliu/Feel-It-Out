@@ -74,7 +74,10 @@ button:disabled.pill,button:disabled.cell{color:var(--navy)}
 .opt img{position:absolute;left:36px;top:15px;width:96px;height:96px}
 .opt b{position:absolute;left:0;right:0;top:121px;font:600 20px 'Golos Text',sans-serif}
 .opt[aria-pressed=true]{border-width:2.5px;background:rgba(238,240,255,.6)}
-#pop{position:absolute;inset:0;z-index:5}
+#pop{position:absolute;top:0;left:0;width:402px;height:874px;z-index:5}
+.wide .pill img{left:calc(50% - 17px)}.wide .cell img{left:calc(50% - 16px)}.wide .dash{left:calc(50% - 15px)}.wide .opt img{left:calc(50% - 48px)}
+#pop{overflow:visible}
+
 #shade{position:absolute;inset:-900px;background:rgba(26,31,100,.5)}
 .panel{position:absolute;left:16px;top:72px;width:370px;height:744px;border:1.5px solid var(--navy);border-radius:30px;background:var(--lav);transition:height .2s,top .2s}
 .mv{position:absolute;left:0;top:0;width:402px;transition:transform .2s,top .2s,opacity .2s}
@@ -164,6 +167,15 @@ function render(){$('view').innerHTML=`<div class="screen">${{home,log,profile,a
 function paintBg(){const home_=screen==='home';
 $('bg').innerHTML=home_?'':`<div class="art" id="art">${[[-79,-58,380,'#9b9dff',.9],[91,338,380,'#a8d2ff',.9],[-69,612,320,'#4da2ff',.55],[181,45,240,'#d3d8ff',.9]].map(([x,y,s,c,o])=>`<i style="${at(x,y,s,s)};background:${c};opacity:${o}"></i>`).join('')}</div>`;fit()}
 
+/* on a short phone, the screen is shrunk to fit its height; stretch it sideways so it still fills the width */
+function widen(W){$('stage').style.width=W+'px';document.documentElement.classList.toggle('wide',W>402);
+const k=(W-48)/354,mx=v=>24+(v-24)*k;
+const fix=(el,stretch)=>{if(el.dataset.l0===undefined){el.dataset.l0=el.offsetLeft;el.dataset.w0=el.offsetWidth}
+const l=+el.dataset.l0,wd=+el.dataset.w0;
+if(stretch){el.style.left=mx(l)+'px';el.style.width=wd*k+'px'}else el.style.left=mx(l+wd/2)-wd/2+'px'};
+document.querySelectorAll('#view .screen > :not(.h1)').forEach(el=>fix(el,!el.matches('.line,.arrow,img')));
+document.querySelectorAll('#view .nav button').forEach(el=>{if(el.dataset.l0===undefined){el.dataset.l0=el.offsetLeft;el.dataset.w0=el.offsetWidth}el.style.left=el.dataset.l0*k+'px';el.style.width=el.dataset.w0*k+'px'});
+$('pop').style.left=(W-402)/2+'px'}
 let scale=1;
 const isPhone=()=>matchMedia('(pointer:coarse)').matches&&innerWidth<600;
 function fit(){const w=innerWidth,h=innerHeight,framed=!isPhone(),lift=!framed&&pop&&pop.editing;
@@ -172,11 +184,12 @@ let x,y;
 if(framed){scale=Math.min((w-48)/440,(h-48)/904);x=(w-402*scale)/2;y=(h-874*scale)/2}
 else{/* on a phone: no frame, no scrolling */
 const full=874*w/402;
-if(lift){x=(w-402*scale)/2;y=0}
+if(lift){x=0;y=0}
 else if(screen==='home'&&!pop){/* fill the width; keep the creature's eyes on screen and push the title as far down as that allows */
 scale=w/402;x=0;y=full<=h?(h-full)/2:Math.max(h-full,h-781*scale)}
 else{/* fit everything between the empty status-bar strip and the nav bar, so the nav bar sits on the bottom edge */
-scale=Math.min(w/402,h/818);x=(w-402*scale)/2;y=(h-818*scale)/2-40*scale}}
+scale=Math.min(w/402,h/818);x=0;y=(h-818*scale)/2-40*scale}}
+widen(framed||(screen==='home'&&!pop)?402:w/scale);
 const move=`translate(${x}px,${y}px) scale(${scale})`;
 $('stage').style.transform=move;$('frame').style.transform=move;
 const bg=$('bg');bg.style.cssText=framed?`${at(x,y,402*scale,874*scale)};border-radius:${56*scale}px;isolation:isolate;transform:translateZ(0)`:'';
