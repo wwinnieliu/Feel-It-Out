@@ -68,7 +68,7 @@ button:disabled.pill,button:disabled.cell{color:var(--navy)}
 .nav button img{width:24px;height:24px;margin:0 auto 2px}
 .nav button[aria-current]{background:var(--lav);border:2.5px solid var(--navy);font-weight:700}
 .link{font-size:16px;text-decoration:underline;position:static;display:inline;padding:0 2px}
-.arrow{top:294px;width:28px;height:28px;border:1.5px solid var(--navy);border-radius:50%;font:500 20px/22px Asap,sans-serif}
+.arrow{top:290px;width:28px;height:28px;border:1.5px solid var(--navy);border-radius:50%;font:500 20px/20px Asap,sans-serif;padding:0 0 3px}
 .arrow:disabled{opacity:.3}
 .opt{width:169px;height:160px;border:1.5px solid var(--navy);border-radius:22px}
 .opt img{position:absolute;left:36px;top:15px;width:96px;height:96px}
@@ -182,7 +182,7 @@ pop={key,mood,editing:false,good:note};
 const p=A.pads[mood],[x,y,w]=BOX[mood],el=$('pop');
 el.innerHTML=`<div id="shade"></div><div class="panel"></div><h2 class="title">Why are you feeling ${mood.toLowerCase()}?</h2><p class="date">${dateName(key)}</p>
 <div class="mv"><img class="shape" id="shape" alt="" style="${at(...p.box)};pointer-events:auto" src="${src(p.svg)}">
-<textarea id="note" aria-label="Why are you feeling ${mood.toLowerCase()}?" style="${at(x,y,w,140)}" maxlength="160" placeholder="Tap here to write why you feel ${mood.toLowerCase()}…"></textarea></div>
+<textarea id="note" aria-label="Why are you feeling ${mood.toLowerCase()}?" style="${at(x,y,w,140)}" maxlength="160"></textarea></div>
 <div id="mirror"></div><p class="hint" id="hint"></p>
 <button class="pb" id="edit" style="left:40px">Edit</button><button class="pb" id="done" style="left:207px;background:var(--navy);color:var(--lav)">Done</button>`;
 el.hidden=false;
@@ -190,7 +190,7 @@ $('shade').addEventListener('click',()=>{if(!pop.editing)closeNote()});
 const t=$('note');t.value=note;
 t.addEventListener('input',()=>{if(fitNote()){pop.good=t.value}else{const c=Math.max(0,t.selectionStart-1);t.value=pop.good;t.setSelectionRange(c,c);fitNote();$('hint').textContent='The shape is full'}});
 t.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();done()}});
-t.addEventListener('click',()=>{if(t.readOnly)$('hint').textContent='Tap Edit to change your note'});
+
 $('shape').addEventListener('click',()=>{if(pop.editing)t.focus()});
 $('edit').addEventListener('click',()=>setEditing(true));
 $('done').addEventListener('click',done);
@@ -198,7 +198,7 @@ setEditing(editing);fitNote();
 if(document.fonts)document.fonts.ready.then(()=>pop&&fitNote());}
 
 function setEditing(on){const t=$('note');pop.editing=on;t.readOnly=!on;
-$('hint').textContent=on?'Type inside the shape, then tap Done':'Tap Edit to change your note';
+$('hint').textContent='';
 $('edit').style.background=on?'transparent':'';
 $('pop').classList.toggle('typing',on&&isPhone());
 fit();
