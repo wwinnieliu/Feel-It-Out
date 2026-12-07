@@ -68,7 +68,7 @@ button:disabled.pill,button:disabled.cell{color:var(--navy)}
 .nav button img{width:24px;height:24px;margin:0 auto 2px}
 .nav button[aria-current]{background:var(--lav);border:2.5px solid var(--navy);font-weight:700}
 .link{font-size:16px;text-decoration:underline;position:static;display:inline;padding:0 2px}
-.arrow{top:294px;width:28px;height:28px;border:1.5px solid var(--navy);border-radius:50%;font:500 20px/24px Asap,sans-serif;padding:0;display:flex;justify-content:center;align-items:flex-start}
+.arrow{top:294px;width:28px;height:28px;border:1.5px solid var(--navy);border-radius:50%;padding:0;display:flex;justify-content:center;align-items:center;color:var(--navy)}
 .arrow:disabled{opacity:.3}
 .opt{width:169px;height:160px;border:1.5px solid var(--navy);border-radius:22px}
 .opt img{position:absolute;left:36px;top:15px;width:96px;height:96px}
@@ -147,9 +147,9 @@ cells+=`<button class="cell${t?' today':''}" style="${at(xs[p%7],372+Math.floor(
 return `<button class="line" data-go="avatar" aria-label="Change avatar" style="${at(139,76,124,124)};border-radius:50%;border-width:2.5px"><img alt="" style="width:96px;height:96px;margin:auto" src="${src(A.moods[saved.avatar])}"></button>
 <p class="t center" style="top:207px;font-size:13px;font-weight:500">Tap to change</p>
 <h1 class="t center golos" style="top:228px;font-size:34px;font-weight:700">Winnie</h1>
-<button class="arrow" style="left:82px" data-month="11" ${nov?'disabled':''} aria-label="Previous month">‹</button>
+<button class="arrow" style="left:82px" data-month="11" ${nov?'disabled':''} aria-label="Previous month"><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6 1 1.5 6 6 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <h2 class="t golos" style="left:110px;width:182px;text-align:center;top:295px;font-size:20px;font-weight:600">${nov?'November':'December'} 2026</h2>
-<button class="arrow" style="left:292px" data-month="12" ${nov?'':'disabled'} aria-label="Next month">›</button>
+<button class="arrow" style="left:292px" data-month="12" ${nov?'':'disabled'} aria-label="Next month"><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M2 1 6.5 6 2 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 ${'SMTWTFS'.split('').map((l,i)=>`<b class="t" style="left:${xs[i]}px;width:46px;text-align:center;top:348px;font-size:12px">${l}</b>`).join('')}${cells}
 <p class="t center" style="top:730px;font-size:16px;font-weight:500">Every feeling is okay.</p>${nav('profile')}`}
 
